@@ -1,1 +1,79 @@
-hello
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        int len = nums.size();
+        for(int i = 0; i < len - 1; i++){
+            for(int j = i + 1; j < len; j++){
+                if(nums[i] + nums[j] == target)
+                    return {i, j};
+            }
+        }
+        return {-1};
+    }
+};
+
+
+
+
+void moveZeroes(int arr[], int n){
+	int earliestZero = n;
+	for(int i = 0; i < n - 1; i++){
+		if(arr[i] == 0){
+			for(int j = i; j < --earliestZero ; j++)
+				arr[j] = arr[j + 1];
+			arr[earliestZero] = 0;
+		}
+	}
+}
+
+
+
+struct Node* reverseList(struct Node* head){
+	if (isEmpty(head) || head -> next = NULL)
+		return head;
+	struct Node* cur = head -> next;
+	struct Node* prev = head;
+	struct Node* next;
+	head -> next = NULL;
+	
+	while(cur != NULL){
+		next = cur-> next;
+		cur -> next = prev;
+		prev = cur;
+		cur = next;
+	}
+	
+	head = prev;
+	return head;
+	
+}
+
+
+
+
+int sumDigits(int n){
+	if(n == 0) return 0;
+	return (n%10) + sumDigits(n / 10);
+	
+}
+
+
+
+
+int binarySearch(int arr[], int n, int target){
+	int high = n - 1;
+	int low = 0;
+	int mid;
+	while(high >= low){
+		mid = (low + high)/ 2;
+		if(arr[mid] == target){
+			return mid;
+		}else if(arr[mid] > target){
+			high = mid - 1;
+		}else{
+			low = mid + 1;
+		}
+	}
+	return -1;
+
+}
